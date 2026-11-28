@@ -13,10 +13,10 @@
  *                  distribucion de pines modificar en PCD8544.h
  *******************************************************************************
  * Rev.         Date            Comment
- *   v1.00      20/02/2016      Creación del firmware
+ *  v1.0.0      20/02/2016      Creacion del firmware
+ *  v1.0.1      28/11/2026      Compilacion para XC8 v2.36, cambio de itoa por snprintf
  ******************************************************************************/
 #include <stdio.h>
-#include <stdlib.h>
 #include <xc.h>
 #include "Config_FusesPIC.h" //Only here
 #include "PCD8544.h"
@@ -24,7 +24,7 @@
 #define _XTAL_FREQ 8000000
 
 extern const unsigned char EYR_ImageLogo[];
-unsigned char DISPLAY_COUNT[4];
+char DISPLAY_COUNT[5]; //4 digitos + terminador '\0'
 unsigned int ACC;
 
 void MCU_Init(void);
@@ -48,7 +48,7 @@ void main(void){
             DISPLAY_COUNT[3]='0';
             ACC=0;
         }
-        itoa(DISPLAY_COUNT, ACC, 10);
+        snprintf(DISPLAY_COUNT, sizeof(DISPLAY_COUNT), "%u", ACC);
         MCU_DisplayUpdate();
         Delay_ms(100);
     }
